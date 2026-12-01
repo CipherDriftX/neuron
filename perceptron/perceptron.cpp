@@ -16,9 +16,9 @@
 // implemented in later components of Neuron.
 
 #include "perceptron.hpp"
-// #include "mat.hpp"
+#include "mat.hpp"
 #include <Eigen/Dense>
-// #include <iostream>
+#include <iostream>
 // #include <random>
 // #include <string>
 // #include <vector>
@@ -53,7 +53,22 @@ int main() {
     Mat a2 = Mat::Zero(4, 1);
 
     // Forward Pass
+
+    // Input -> Hidden layer
     z0 = a0 * w0;
+
+    a1.leftCols(2) = sigmoid(z0);
+    a1.col(2).setOnes();
+
+    // Hidden -> Output layer
+    z1 = a1 * w1;
+
+    a2 = sigmoid(z1);
+
+    std::cout << "Output:\n"
+              << a2
+              << "\n\nTarget:\n"
+              << ys << '\n';
 
     return 0;
 }
