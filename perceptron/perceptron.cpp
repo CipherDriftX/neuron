@@ -16,52 +16,44 @@
 // implemented in later components of Neuron.
 
 #include "perceptron.hpp"
-#include "mat.hpp"
-#include <iostream>
-#include <random>
-#include <string>
-#include <vector>
+// #include "mat.hpp"
+#include <Eigen/Dense>
+// #include <iostream>
+// #include <random>
+// #include <string>
+// #include <vector>
+
+using Mat = Eigen::MatrixXf;
 
 int main() {
-    std::mt19937 rng(std::random_device{}());
-    std::normal_distribution<float> dist(0.0f, 1.0f);
-    auto rng_norm = [&]() { return dist(rng); };
+    Mat xs(4, 2);
+    xs << 0, 0,
+        0, 1,
+        1, 0,
+        1, 1;
 
-    Mat xs = {
-        {0, 0},
-        {0, 1},
-        {1, 0},
-        {1, 1},
+    Mat ys(4, 1);
+    ys << 0, 0, 1, 1;
 
-    };
+    // Layer 0: inputs + bias
+    Mat a0(4, 3);
+    a0.leftCols(2) = xs;    // inputs
+    a0.col(2).setOnes();    // bias
 
-    Mat ys = {
-        {0},
-        {0},
-        {1},
-        {1},
-    };
+    // Weights and weighted sum
+    Mat w0 = Mat::Random(3, 2);
+    Mat z0 = Mat::Zero(4, 2);
 
-    Mat a0 = MAT_NEW(4, 3);    // inputs
-    Mat w0 = MAT_NEW(3, 2);    // weights
-    Mat z0 = MAT_NEW(4, 2);    // weighted sum
+    // Layer 1: hidden layer + bias
+    Mat a1 = Mat::Zero(4, 3);
+    Mat w1 = Mat::Random(3, 1);
+    Mat z1 = Mat::Zero(4, 1);
 
-    Mat a1 = MAT_NEW(4, 3);
-    Mat w1 = MAT_NEW(3, 2);
-    Mat z1 = MAT_NEW(4, 2);
-
-    Mat a2 = MAT_NEW(4, 1);
-
-    // Random Init Weights
-    mat_rand(w0, rng);
-    mat_rand(w1, rng);
-
-    // Set Bias Neurons
-    mat_set(a0, 1.0f);
-    mat_set(a1, 1.0f);
+    // Output layer
+    Mat a2 = Mat::Zero(4, 1);
 
     // Forward Pass
-    mat_mul(z0, a0, w0);
+    z0 = a0 * w0;
 
     return 0;
 }

@@ -25,3 +25,11 @@ void mat_mul(Mat& result, const Mat& a, const Mat& b) {
         }
     }
 }
+
+void mat_cpy(Mat dst, Mat src) {
+    for (size_t i = 0; i < src.rows; i++) {
+        for (size_t j = 0; j < src.cols; j++) {
+            dst.data[i * dst.cols + j] = src.data[i * src.cols + j];
+        }
+    }
+}
